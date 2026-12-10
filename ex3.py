@@ -1,13 +1,14 @@
+# функция шифра цезаря
 def caesar_cipher(text: str, shift: int) -> str:
-    result = []
-    for char in text:
+    result = [] # Список для всех символов
+    for char in text: # Перебираем символы
         if char.isalpha():
             base = ord('A') if char.isupper() else ord('a')
-            shifted = (ord(char) - base + shift) % 26 + base 
-            result.append(chr(shifted))
+            shifted = (ord(char) - base + shift) % 26 + base # Сдвигаем символ
+            result.append(chr(shifted)) # Добавляем в список
         else:
-            result.append(char)
-    return "".join(result)
+            result.append(char) # Оставляем как есть
+    return "".join(result) # Собираем строку
 
 original = "Hello, World!"
 encrypted = caesar_cipher(original, 3)
